@@ -43,7 +43,7 @@ public abstract class QueueTicket implements Storable {
 
     @Override
     public String toCsv() {
-        return nomorAntrean + "," + getJenisAntrean() + "," + patient.getId() + ","
-                + doctor.getId() + "," + status + ",-";
+        return Storable.q(nomorAntrean) + "," + Storable.q(getJenisAntrean()) + "," + Storable.q(patient.getId()) + ","
+                + Storable.q(doctor.getId()) + "," + Storable.q(status) + ",-";
     }
 }

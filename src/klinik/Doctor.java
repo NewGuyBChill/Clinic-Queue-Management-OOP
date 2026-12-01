@@ -67,6 +67,6 @@ public class Doctor extends Person {
 
     @Override
     public String toCsv() {
-        return getId() + "," + getNama() + "," + getUmur() + "," + getNoTelp() + "," + poli + "," + jadwalPraktik + "," + kuota + "," + terisi;
+        return Storable.q(getId()) + "," + Storable.q(getNama()) + "," + getUmur() + "," + Storable.q(getNoTelp()) + "," + Storable.q(poli) + "," + Storable.q(jadwalPraktik) + "," + kuota + "," + terisi;
     }
 }

@@ -37,6 +37,6 @@ public class Patient extends Person {
 
     @Override
     public String toCsv() {
-        return getId() + "," + getNama() + "," + getUmur() + "," + getNoTelp() + "," + alamat + "," + keluhan;
+        return Storable.q(getId()) + "," + Storable.q(getNama()) + "," + getUmur() + "," + Storable.q(getNoTelp()) + "," + Storable.q(alamat) + "," + Storable.q(keluhan);
     }
 }

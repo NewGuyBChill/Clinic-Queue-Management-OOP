@@ -24,7 +24,7 @@ public class PriorityTicket extends QueueTicket {
 
     @Override
     public String toCsv() {
-        return getNomorAntrean() + "," + getJenisAntrean() + "," + getPatient().getId() + ","
-                + getDoctor().getId() + "," + getStatus() + "," + alasanPrioritas;
+        return Storable.q(getNomorAntrean()) + "," + Storable.q(getJenisAntrean()) + "," + Storable.q(getPatient().getId()) + ","
+                + Storable.q(getDoctor().getId()) + "," + Storable.q(getStatus()) + "," + Storable.q(alasanPrioritas);
     }
 }

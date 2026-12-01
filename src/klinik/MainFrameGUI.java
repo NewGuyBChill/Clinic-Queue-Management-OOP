@@ -736,6 +736,10 @@ public class MainFrameGUI extends JFrame {
             }
 
             int umur = Integer.parseInt(strUmur);
+            if (umur < 0) {
+                JOptionPane.showMessageDialog(this, "Umur tidak boleh negatif!", "Input Salah", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
             boolean berhasil = service.ubahPasien(id, nama, umur, telp, alamat, keluhan);
             if (berhasil) {
                 JOptionPane.showMessageDialog(this, "Data pasien berhasil diperbarui!");
@@ -754,6 +758,14 @@ public class MainFrameGUI extends JFrame {
         String id = txtPasienId.getText().trim();
         if (id.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Pilih data pasien dari tabel yang ingin dihapus!", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        QueueTicket terkait = service.cariAntreanTerkaitPasien(id);
+        if (terkait != null) {
+            JOptionPane.showMessageDialog(this,
+                "Pasien " + id + " masih memiliki data antrean (" + terkait.getNomorAntrean() + ") sehingga tidak dapat dihapus.",
+                "Tidak Dapat Dihapus", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -854,6 +866,10 @@ public class MainFrameGUI extends JFrame {
             }
 
             int kuota = Integer.parseInt(strKuota);
+            if (kuota <= 0) {
+                JOptionPane.showMessageDialog(this, "Kuota harus lebih besar dari 0!", "Input Salah", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
             boolean berhasil = service.ubahDokter(id, nama, poli, jadwal, kuota);
             if (berhasil) {
                 JOptionPane.showMessageDialog(this, "Data dokter berhasil diperbarui!");
@@ -872,6 +888,14 @@ public class MainFrameGUI extends JFrame {
         String id = txtDokterId.getText().trim();
         if (id.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Pilih data dokter dari tabel yang ingin dihapus!", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        QueueTicket terkait = service.cariAntreanTerkaitDokter(id);
+        if (terkait != null) {
+            JOptionPane.showMessageDialog(this,
+                "Dokter " + id + " masih memiliki data antrean (" + terkait.getNomorAntrean() + ") sehingga tidak dapat dihapus.",
+                "Tidak Dapat Dihapus", JOptionPane.WARNING_MESSAGE);
             return;
         }
 

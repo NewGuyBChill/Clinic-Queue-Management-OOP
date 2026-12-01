@@ -51,6 +51,15 @@ public class ClinicService {
         return false;
     }
 
+    public QueueTicket cariAntreanTerkaitPasien(String id) {
+        for (QueueTicket t : daftarAntrean) {
+            if (t.getPatient().getId().equalsIgnoreCase(id)) {
+                return t;
+            }
+        }
+        return null;
+    }
+
     public ArrayList<Patient> cariPasien(String keyword) {
         ArrayList<Patient> hasil = new ArrayList<>();
         for (int i = 0; i < daftarPasien.size(); i++) {
@@ -89,6 +98,15 @@ public class ClinicService {
             }
         }
         return false;
+    }
+
+    public QueueTicket cariAntreanTerkaitDokter(String id) {
+        for (QueueTicket t : daftarAntrean) {
+            if (t.getDoctor().getId().equalsIgnoreCase(id)) {
+                return t;
+            }
+        }
+        return null;
     }
 
     public ArrayList<Doctor> cariDokter(String keyword) {
@@ -263,7 +281,7 @@ public class ClinicService {
                 String line = br.readLine(); // Header
                 while ((line = br.readLine()) != null) {
                     if (line.trim().isEmpty()) continue;
-                    String[] data = line.split(",", -1);
+                    String[] data = parseCsvLine(line);
                     if (data.length >= 6) {
                         String id = data[0].trim();
                         String nama = data[1].trim();
@@ -283,7 +301,7 @@ public class ClinicService {
                 String line = br.readLine(); // Header
                 while ((line = br.readLine()) != null) {
                     if (line.trim().isEmpty()) continue;
-                    String[] data = line.split(",", -1);
+                    String[] data = parseCsvLine(line);
                     if (data.length >= 8) {
                         String id = data[0].trim();
                         String nama = data[1].trim();
@@ -307,7 +325,7 @@ public class ClinicService {
                 String line = br.readLine(); // Header
                 while ((line = br.readLine()) != null) {
                     if (line.trim().isEmpty()) continue;
-                    String[] data = line.split(",", -1);
+                    String[] data = parseCsvLine(line);
                     if (data.length >= 6) {
                         String nomor = data[0].trim();
                         String jenis = data[1].trim();
@@ -342,5 +360,37 @@ public class ClinicService {
                 }
             }
         }
+    }
+
+    private String[] parseCsvLine(String line) {
+        ArrayList<String> fields = new ArrayList<>();
+        StringBuilder sb = new StringBuilder();
+        boolean inQuotes = false;
+        for (int i = 0; i < line.length(); i++) {
+            char c = line.charAt(i);
+            if (inQuotes) {
+                if (c == '"') {
+                    if (i + 1 < line.length() && line.charAt(i + 1) == '"') {
+                        sb.append('"');
+                        i++;
+                    } else {
+                        inQuotes = false;
+                    }
+                } else {
+                    sb.append(c);
+                }
+            } else {
+                if (c == '"') {
+                    inQuotes = true;
+                } else if (c == ',') {
+                    fields.add(sb.toString());
+                    sb.setLength(0);
+                } else {
+                    sb.append(c);
+                }
+            }
+        }
+        fields.add(sb.toString());
+        return fields.toArray(new String[0]);
     }
 }
