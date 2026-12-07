@@ -64,7 +64,7 @@ Bayangkan **Orang Tua** mewariskan sifat ke **Anak**.
 Kalau Orang Tua punya mata, hidung, dan nama keluarga, maka Anak otomatis punya mata, hidung, dan nama keluarga **tanpa perlu bikin dari awal lagi**. Anak tinggal nambahin bakat khususnya sendiri.
 
 ### Kenapa Kita Butuh Inheritance?
-Supaya kita **tidak capek menulis kode yang sama berulang-ulang** (*anti copy-paste*).
+Supaya kita **tidak capek menulis kode yang sama berulang-ulang** (*an◊ti copy-paste*).
 
 ### Bukti di Projekmu (Ada 3 Pasang Pewarisan):
 Kata kunci pewarisan di Java adalah **`extends`**.

@@ -1,56 +1,50 @@
 # Naskah Kalimat Presentasi (2 Slide OOP)
 
-> File ini berisi **kalimat siap ucap** yang disesuaikan persis dengan isi 2 slide PPT kamu. Kalimatnya dibuat santai, mengalir, dan gampang dipahami oleh kamu maupun audiens (dosen & teman-teman).
+> Naskah ini sudah dirapikan agar **lebih singkat, natural saat diucapkan, dan gampang diikuti audiens**. Tanda `[Tunjuk ...]` membantu kamu mengarahkan perhatian audiens ke bagian slide yang sedang dibahas.
 
 ---
 
 ## Slide 1: Penerapan Konsep OOP (Bagian 1)
 
-### Kalimat Pembuka Slide
-> *"Baik, sekarang kita masuk ke bagian penerapan konsep OOP pada proyek Sistem Antrean Klinik ini. Di slide pertama, ada empat konsep dasar yang kami terapkan, yaitu Class & Object, Constructor, Encapsulation, dan Abstraction."*
+**Pembuka:**
+> *"Selanjutnya, saya akan menjelaskan penerapan konsep OOP pada proyek Sistem Antrean Klinik ini. Di slide pertama ada empat konsep dasar yang kami gunakan."*
 
-### 1. Class & Object
-> *"Pertama, **Class dan Object**. Di proyek ini kami tidak menumpuk semua kode di satu file, melainkan membaginya menjadi **9 tipe program** yang saling bekerja sama—ada class data seperti Pasien, Dokter, dan Tiket Antrean, ada class pengatur logika yaitu `ClinicService`, dan ada class tampilan yaitu `MainFrameGUI`. Jadi tiap bagian punya tugasnya masing-masing."*
+1. **Class & Object** `[Tunjuk kotak Class & Object]`  
+   > *"Pertama, **Class dan Object**. Kami membagi sistem menjadi **9 tipe program** yang saling bekerja sama—ada class data seperti Pasien, Dokter, dan Tiket, ada `ClinicService` untuk mengatur logika, dan `MainFrameGUI` untuk tampilan. Jadi kodenya terstruktur, tidak menumpuk di satu file."*
 
-### 2. Constructor
-> *"Kedua, **Constructor**. Setiap kali objek baru dibuat—misalnya saat mendaftarkan pasien atau menerbitkan tiket—kami menggunakan **constructor berparameter**. Tujuannya supaya data objek langsung terisi lengkap sejak awal. Pada kelas turunan, kami juga memanggil `super(...)` untuk meneruskan data dasar ke kelas induknya."*
+2. **Constructor** `[Tunjuk kotak Constructor]`  
+   > *"Kedua, **Constructor**. Saat membuat objek baru—seperti pasien atau tiket antrean—kami memakai **constructor berparameter** supaya datanya langsung lengkap sejak awal. Pada kelas turunan, kami juga memanggil `super(...)` untuk meneruskan data dasar ke kelas induknya."*
 
-### 3. Encapsulation
-> *"Ketiga, **Encapsulation**. Semua atribut di dalam class entitas kami buat bersifat **`private`** supaya datanya aman dan tidak bisa diubah sembarangan dari luar. Kalau mau membaca atau mengubah data, harus lewat **`getter` dan `setter`**. Contohnya, `id` pasien hanya punya getter tanpa setter agar identitasnya tidak bisa tertimpa, sedangkan `status` antrean punya setter karena memang berubah dari Menunggu, Diperiksa, sampai Selesai."*
+3. **Encapsulation** `[Tunjuk kotak Encapsulation / ikon gembok]`  
+   > *"Ketiga, **Encapsulation**. Semua atribut di class entitas kami buat **`private`** agar datanya aman dan tidak bisa diubah sembarangan dari luar. Aksesnya wajib lewat **`getter` dan `setter`**—misalnya `id` pasien hanya punya getter agar tidak tertimpa, sedangkan `status` antrean punya setter karena berubah dari Menunggu ke Diperiksa sampai Selesai."*
 
-### 4. Abstraction
-> *"Keempat, **Abstraction**. Kami menggunakan dua `abstract class`, yaitu `Person` dan `QueueTicket`, serta satu `interface` bernama `Storable`. `Person` dan `QueueTicket` dibuat abstract karena di klinik tidak ada objek 'orang umum' atau 'tiket umum'—yang ada pasti spesifik, seperti Pasien, Dokter, Tiket Reguler, atau Tiket Prioritas. Sedangkan `Storable` berfungsi sebagai kontrak agar setiap objek wajib punya method `toCsv()` untuk disimpan ke file."*
+4. **Abstraction** `[Tunjuk kotak Abstraction]`  
+   > *"Keempat, **Abstraction**. Kami memakai dua `abstract class`, yaitu `Person` dan `QueueTicket`, serta satu `interface`, yaitu `Storable`. `Person` dan `QueueTicket` dibuat abstract karena tidak ada objek 'orang umum' atau 'tiket umum'—harus spesifik. Sedangkan `Storable` jadi kontrak agar setiap objek wajib punya method `toCsv()` untuk disimpan ke file."*
 
-### Kalimat Transisi ke Slide 2
-> *"Selanjutnya, di slide kedua ini kita lihat bagaimana kelas-kelas tadi saling mewarisi, bekerja secara polimorfik, dan menyimpan datanya."*
+**Transisi:**
+> *"Berikutnya di slide kedua, kita lihat bagaimana kelas-kelas ini saling mewarisi, bekerja secara polimorfik, dan menyimpan datanya."*
 
 ---
 
 ## Slide 2: Penerapan Konsep OOP (Bagian 2)
 
-### Kalimat Pembuka Slide
-> *"Di slide kedua ini ada lima konsep lanjutan yang melengkapi sistem kami, mulai dari Inheritance sampai File Handling."*
+**Pembuka:**
+> *"Di slide kedua ini ada lima konsep lanjutan yang melengkapi sistem kami."*
 
-### 1. Inheritance (Pewarisan)
-> *"Pertama, **Inheritance**. Seperti yang terlihat di diagram, `Patient` dan `Doctor` mewarisi `Person` karena sama-sama punya nama, umur, dan nomor telepon—jadi kami tidak perlu menulis ulang kode yang sama. Begitu juga `RegularTicket` dan `PriorityTicket` yang mewarisi `QueueTicket`, di mana `PriorityTicket` tinggal menambahkan atribut khusus yaitu alasan prioritas."*
+1. **Inheritance** `[Tunjuk diagram Inheritance di kiri atas]`  
+   > *"Pertama, **Inheritance**. `Patient` dan `Doctor` mewarisi `Person` karena sama-sama punya nama, umur, dan nomor telepon. Begitu juga `RegularTicket` dan `PriorityTicket` yang mewarisi `QueueTicket`, di mana `PriorityTicket` tinggal menambahkan atribut alasan prioritas."*
 
-### 2. Polymorphism (Polimorfisme)
-> *"Kedua, **Polymorphism**. Ini adalah inti dari logika antrean kami. Semua tiket—baik reguler maupun prioritas—ditangani oleh `ClinicService`. Saat tombol Panggil Berikutnya ditekan, `ClinicService` cukup memanggil method `getPrioritas()` secara polimorfik. Java otomatis tahu kalau itu tiket prioritas nilainya `1` (didahulukan), dan kalau reguler nilainya `2`. Jadi urutannya langsung rapi tanpa perlu banyak `if-else` pengecekan tipe class."*
+2. **Polymorphism** `[Tunjuk panah getPrioritas() di tengah]`  
+   > *"Kedua, **Polymorphism**. Semua tiket—baik reguler maupun prioritas—ditangani oleh `ClinicService`. Saat tombol Panggil Berikutnya ditekan, `ClinicService` cukup memanggil `getPrioritas()`. Java otomatis mendahulukan tiket prioritas yang bernilai `1` sebelum reguler yang bernilai `2`, tanpa perlu banyak `if-else`."*
 
-### 3. Collection Framework (`ArrayList`)
-> *"Ketiga, **Collection Framework**. Untuk menampung data pasien, dokter, dan tiket antrean di memori, kami menggunakan **`ArrayList`**. Alasannya karena jumlah pasien dan antrean di klinik selalu bertambah dan berubah setiap hari, jadi jauh lebih fleksibel dibandingkan array biasa yang ukurannya tetap."*
+3. **Collection Framework (`ArrayList`)** `[Tunjuk kotak Collection Framework]`  
+   > *"Ketiga, **Collection Framework**. Kami memakai **`ArrayList`** untuk menampung data pasien, dokter, dan tiket antrean di memori, karena jumlah datanya dinamis dan terus bertambah setiap hari."*
 
-### 4. Exception Handling (`try-catch`)
-> *"Keempat, **Exception Handling**. Kami memasang blok **`try-catch`** di dua tempat penting: pertama untuk menangkap `NumberFormatException` di form GUI—jadi kalau petugas salah ketik huruf di kolom umur atau kuota, aplikasi tidak *crash* melainkan memunculkan peringatan. Kedua untuk menangani `IOException` saat proses baca dan tulis file."*
+4. **Exception Handling (`try-catch`)** `[Tunjuk kotak Exception Handling]`  
+   > *"Keempat, **Exception Handling**. Kami memasang **`try-catch`** untuk menangkap `NumberFormatException`—jadi kalau petugas salah ketik huruf di kolom angka, aplikasi tidak *crash* melainkan memunculkan peringatan—serta `IOException` saat mengakses file CSV."*
 
-### 5. File Handling (CSV)
-> *"Terakhir, **File Handling**. Supaya data tidak hilang saat aplikasi ditutup, kami menggunakan `BufferedReader`, `FileReader`, `BufferedWriter`, dan `FileWriter` untuk menyinkronkan seluruh data ke tiga file CSV, yaitu `pasien.csv`, `dokter.csv`, dan `antrean.csv`."*
+5. **File Handling** `[Tunjuk kotak File Handling]`  
+   > *"Terakhir, **File Handling**. Supaya data tidak hilang saat aplikasi ditutup, kami memakai `BufferedReader`, `FileReader`, `BufferedWriter`, dan `FileWriter` untuk menyinkronkan data ke tiga file CSV: `pasien.csv`, `dokter.csv`, dan `antrean.csv`."*
 
-### Kalimat Penutup Slide
-> *"Demikian penjelasan penerapan konsep OOP pada proyek kami. Terima kasih."*
-
----
-
-## Tips Singkat Saat Membawakan
-1. **Jangan dibaca persis seperti robot** — jadikan teks di atas sebagai panduan alur, dan sesekali tunjuk bagian diagram di slide saat menyebutnya (misalnya tunjuk gambar gembok saat bahas *Encapsulation*, atau tunjuk panah `getPrioritas()` saat bahas *Polymorphism*).
-2. **Tekankan alasan ("kenapa")** — dosen paling suka kalau mahasiswa bukan hanya bilang *"kami pakai ArrayList"*, tapi juga *"kenapa pakai ArrayList? Karena jumlah pasien dinamis"*. Semua alasan itu sudah ada di naskah di atas.
+**Penutup:**
+> *"Sekian penjelasan penerapan OOP pada proyek kami. Terima kasih."*
