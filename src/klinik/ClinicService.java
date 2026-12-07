@@ -147,7 +147,30 @@ public class ClinicService {
         return tiket;
     }
 
+    public int selesaikanAntreanAktif() {
+        int jumlahDiselesaikan = 0;
+        for (QueueTicket t : daftarAntrean) {
+            if ("DIPERIKSA".equalsIgnoreCase(t.getStatus())) {
+                t.setStatus("SELESAI");
+                jumlahDiselesaikan++;
+            }
+        }
+        return jumlahDiselesaikan;
+    }
+
+    public QueueTicket getAntreanSedangDiperiksa() {
+        for (QueueTicket t : daftarAntrean) {
+            if ("DIPERIKSA".equalsIgnoreCase(t.getStatus())) {
+                return t;
+            }
+        }
+        return null;
+    }
+
     public QueueTicket panggilAntreanBerikutnya() {
+        // Selesaikan antrean sebelumnya yang masih berstatus DIPERIKSA
+        selesaikanAntreanAktif();
+
         // Cari antrean PRIORITAS (prioritas == 1) yang berstatus MENUNGGU
         for (int i = 0; i < daftarAntrean.size(); i++) {
             QueueTicket t = daftarAntrean.get(i);

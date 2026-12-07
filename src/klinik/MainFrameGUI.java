@@ -577,21 +577,38 @@ public class MainFrameGUI extends JFrame {
     // LOGIKA AKSI & EVENT HANDLERS
     // ==========================================
     private void aksiPanggilAntreanBerikutnya() {
+        QueueTicket tiketSebelumnya = tiketSedangAktif;
+        if (tiketSebelumnya == null || !"DIPERIKSA".equalsIgnoreCase(tiketSebelumnya.getStatus())) {
+            tiketSebelumnya = service.getAntreanSedangDiperiksa();
+        }
+
         QueueTicket tiket = service.panggilAntreanBerikutnya();
         if (tiket != null) {
             tiketSedangAktif = tiket;
-            lblNomorPanggilan.setText(tiket.getNomorAntrean() + " [" + tiket.getJenisAntrean() + "]");
-            lblDetailPanggilan.setText("Pasien: " + tiket.getPatient().getNama() + " (" + tiket.getPatient().getUmur() + " thn)  →  Dokter: " 
-                    + tiket.getDoctor().getNama() + " [" + tiket.getDoctor().getPoli() + "]");
-            
+            tampilkanPanggilanAktif(tiket);
             refreshTabelAntrean();
-            JOptionPane.showMessageDialog(this, 
-                "📢 PANGGILAN ANTREAN:\n\n" + tiket.cetakTiket() + "\nSilakan menuju ke " + tiket.getDoctor().getPoli() + ".",
+
+            String infoSebelumnya = tiketSebelumnya != null
+                    ? "Antrean sebelumnya (" + tiketSebelumnya.getNomorAntrean() + " - " + tiketSebelumnya.getPatient().getNama() + ") otomatis berstatus SELESAI.\n\n"
+                    : "";
+            JOptionPane.showMessageDialog(this,
+                infoSebelumnya + "📢 PANGGILAN ANTREAN:\n\n" + tiket.cetakTiket() + "\nSilakan menuju ke " + tiket.getDoctor().getPoli() + ".",
                 "Panggilan Antrean Pasien", JOptionPane.INFORMATION_MESSAGE);
         } else {
-            JOptionPane.showMessageDialog(this, 
-                "Tidak ada antrean berstatus MENUNGGU saat ini.", 
-                "Antrean Kosong", JOptionPane.INFORMATION_MESSAGE);
+            tiketSedangAktif = null;
+            refreshTabelAntrean();
+            if (tiketSebelumnya != null) {
+                lblNomorPanggilan.setText("- SELESAI DIPERIKSA -");
+                lblDetailPanggilan.setText("Pemeriksaan sebelumnya telah tuntas. Tidak ada antrean MENUNGGU berikutnya.");
+                JOptionPane.showMessageDialog(this,
+                    "Pemeriksaan antrean sebelumnya (" + tiketSebelumnya.getNomorAntrean() + " - " + tiketSebelumnya.getPatient().getNama() + ") telah diselesaikan.\n"
+                            + "Tidak ada antrean berstatus MENUNGGU saat ini.",
+                    "Antrean Kosong", JOptionPane.INFORMATION_MESSAGE);
+            } else {
+                JOptionPane.showMessageDialog(this,
+                    "Tidak ada antrean berstatus MENUNGGU saat ini.",
+                    "Antrean Kosong", JOptionPane.INFORMATION_MESSAGE);
+            }
         }
     }
 
@@ -954,6 +971,24 @@ public class MainFrameGUI extends JFrame {
         refreshTabelAntrean();
         refreshDropdownPasien();
         refreshDropdownDokter();
+        sinkronkanPanggilanAktif();
+    }
+
+    private void tampilkanPanggilanAktif(QueueTicket tiket) {
+        lblNomorPanggilan.setText(tiket.getNomorAntrean() + " [" + tiket.getJenisAntrean() + "]");
+        lblDetailPanggilan.setText("Pasien: " + tiket.getPatient().getNama() + " (" + tiket.getPatient().getUmur() + " thn)  →  Dokter: "
+                + tiket.getDoctor().getNama() + " [" + tiket.getDoctor().getPoli() + "]");
+    }
+
+    private void sinkronkanPanggilanAktif() {
+        if (lblNomorPanggilan == null || lblDetailPanggilan == null) return;
+        tiketSedangAktif = service.getAntreanSedangDiperiksa();
+        if (tiketSedangAktif != null) {
+            tampilkanPanggilanAktif(tiketSedangAktif);
+        } else {
+            lblNomorPanggilan.setText("- BELUM ADA PANGGILAN -");
+            lblDetailPanggilan.setText("Klik 'Panggil Antrean Berikutnya' untuk mendahulukan pasien prioritas.");
+        }
     }
 
     public void refreshTabelPasien() {

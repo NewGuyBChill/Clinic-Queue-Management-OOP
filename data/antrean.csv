@@ -1,3 +1,4 @@
 nomorAntrean,jenisAntrean,idPasien,idDokter,status,alasanPrioritas
-R-001,REGULER,P01,D01,MENUNGGU,-
+R-001,REGULER,P01,D01,DIPERIKSA,-
 P-001,PRIORITAS,P02,D01,DIPERIKSA,Lansia
+R-002,REGULER,P04,D04,SELESAI,-
