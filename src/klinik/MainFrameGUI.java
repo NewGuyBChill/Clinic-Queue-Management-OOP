@@ -16,7 +16,7 @@ public class MainFrameGUI extends JFrame {
 
     // Komponen Tampilan Utama
     private JTabbedPane tabbedPane;
-    private JLabel lblNomorPanggilan;
+    private JLabel lblNomorPanggilan; 
     private JLabel lblDetailPanggilan;
     private QueueTicket tiketSedangAktif = null;
 
